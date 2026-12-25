@@ -73,12 +73,6 @@ def lambda_handler(event, context):
             bedrock_body = json.loads(response['body'].read())
             body = bedrock_body['content'][0]['text']
             print("body extracted:", body[:100], flush=True)
-        elif event['routeKey'] == "OPTIONS /resume-summarizer":
-            return {
-                'statusCode': 200,
-                'headers': headers,
-                'body': ''
-            }
     except KeyError as e:
         statusCode = 400
         body = 'Unsupported route: ' + str(e)

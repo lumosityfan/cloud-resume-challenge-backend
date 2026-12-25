@@ -181,15 +181,6 @@ def lambda_handler(event, context):
         'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     }
 
-    # Handle CORS preflight explicitly — this is the request that was
-    # falling through and crashing before.
-    if event.get('routeKey') == "OPTIONS /job-match-calculator":
-        return {
-            "statusCode": 200,
-            "headers": headers,
-            "body": ""
-        }
-
     statusCode = 200
     body = {}
 
