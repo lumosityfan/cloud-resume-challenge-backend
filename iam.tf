@@ -4,7 +4,7 @@ data "aws_iam_policy_document" "lambda_assume" {
     actions = ["sts:AssumeRole"]
 
     principals {
-      type = "Service"
+      type        = "Service"
       identifiers = ["lambda.amazonaws.com"]
     }
   }
